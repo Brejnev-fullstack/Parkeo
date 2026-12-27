@@ -1,3 +1,4 @@
+import Image from "next/image";
 import "./Card.css";
 
 export default function Card({
@@ -12,7 +13,14 @@ export default function Card({
     <article className="card">
       {image && (
         <div className="card-image-wrapper">
-          <img src={image} alt={title} className="card-image" />
+          <Image
+            src={image}
+            alt={title}
+            width={400}
+            height={280}
+            className="card-image"
+            sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw"
+          />
         </div>
       )}
 
