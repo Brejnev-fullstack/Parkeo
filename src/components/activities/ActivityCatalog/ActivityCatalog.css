@@ -1,0 +1,22 @@
+
+.activity-catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  width: 100%;
+}
+
+/* Tablettes */
+@media (max-width: 1000px) {
+  .activity-catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobiles */
+@media (max-width: 600px) {
+  .activity-catalog {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}

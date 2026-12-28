@@ -75,3 +75,33 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Activités*/
+
+.activities-page-header {
+  padding: var(--space-12) 0;
+  text-align: center;
+}
+
+.activities-page-eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--font-xs);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.activities-page-header h1 {
+  margin-bottom: var(--space-4);
+  color: var(--color-secondary);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.activities-page-header p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
