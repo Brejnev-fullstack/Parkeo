@@ -1,0 +1,123 @@
+.about-cta {
+  padding: 80px 0;
+  background-color: var(--color-background);
+}
+
+.about-cta_container {
+  width: min(100% - 48px, var(--container-width));
+  margin: 0 auto;
+}
+
+.about-cta_content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px 48px;
+  overflow: hidden;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.about-cta_eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: rgb(255 255 255 / 80%);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.about-cta_title {
+  max-width: 750px;
+  margin-bottom: 24px;
+  color: var(--color-surface);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.about-cta_description {
+  max-width: 650px;
+  margin-bottom: 32px;
+  color: rgb(255 255 255 / 85%);
+  font-size: var(--font-lg);
+  line-height: 1.8;
+}
+
+.about-cta_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 28px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  font-size: var(--font-base);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.about-cta_button:hover {
+  background-color: #eff6ff;
+  transform: translateY(-3px);
+}
+
+.about-cta_button:focus-visible {
+  outline: 3px solid var(--color-surface);
+  outline-offset: 4px;
+}
+
+/* Tablettes */
+@media (max-width: 900px) {
+  .about-cta {
+    padding: 64px 0;
+  }
+
+  .about-cta_content {
+    padding: 56px 32px;
+  }
+}
+
+/* Mobiles */
+@media (max-width: 600px) {
+  .about-cta {
+    padding: 48px 0;
+  }
+
+  .about-cta_container {
+    width: min(100% - 32px, var(--container-width));
+  }
+
+  .about-cta_content {
+    padding: 48px 24px;
+  }
+
+  .about-cta_title {
+    font-size: 32px;
+  }
+
+  .about-cta_description {
+    font-size: var(--font-base);
+  }
+
+  .about-cta_button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-cta_button {
+    transition: none;
+  }
+
+  .about-cta_button:hover {
+    transform: none;
+  }
+}
