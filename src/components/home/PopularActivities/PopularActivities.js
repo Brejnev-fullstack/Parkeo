@@ -24,7 +24,7 @@ export default function PopularActivities() {
 
         {/* Activities grid */}
         <div className="popular-activities_grid">
-          {activities.map((activity) => (
+          {activities.slice(0, 4).map((activity) => (
             <Card
               key={activity.id}
               image={activity.image}
