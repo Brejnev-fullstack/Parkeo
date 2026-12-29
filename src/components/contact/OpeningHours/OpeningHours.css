@@ -1,0 +1,119 @@
+
+.opening-hours {
+  padding: 88px 24px;
+  background-color: var(--color-surface);
+}
+
+.opening-hours_container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.opening-hours_content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.opening-hours_eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--color-primary);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.opening-hours_title {
+  margin-bottom: 16px;
+  color: var(--color-secondary);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+}
+
+.opening-hours_description {
+  max-width: 480px;
+  color: var(--color-muted);
+  line-height: 1.8;
+}
+
+.opening-hours_card {
+  padding: 32px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.opening-hours_card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: var(--color-secondary);
+  font-size: var(--font-lg);
+  font-weight: 700;
+}
+
+.opening-hours_status-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-success);
+  border-radius: var(--radius-full);
+}
+
+.opening-hours_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opening-hours_item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-sm);
+}
+
+.opening-hours_item:last-child {
+  border-bottom: none;
+}
+
+.opening-hours_item--closed span:last-child {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.opening-hours_note {
+  margin-top: 20px;
+  padding-top: 16px;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .opening-hours_content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .opening-hours {
+    padding: 64px 20px;
+  }
+
+  .opening-hours_card {
+    padding: 24px 18px;
+  }
+
+  .opening-hours_item {
+    font-size: 13px;
+  }
+}
