@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { profileSchema } from "@/lib/validations/profile.schema";
@@ -22,6 +23,8 @@ export default function ProfilePage() {
   const [successMessage, setSuccessMessage] = useState("");
   const [passwordMessage, setPasswordMessage] = useState("");
   const [currentPassword, setCurrentPassword] = useState(INITIAL_PASSWORD);
+  const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
+  const [isAccountDeleted, setIsAccountDeleted] = useState(false);
 
   const profileForm = useForm({
     resolver: zodResolver(profileSchema),
@@ -90,7 +93,28 @@ export default function ProfilePage() {
 
     setPasswordMessage("Votre mot de passe a été modifié avec succès.");
   }
+  function handleDeleteAccount() {
+    setIsAccountDeleted(true);
+    setShowDeleteConfirmation(false);
+  }
 
+  if (isAccountDeleted) {
+    return (
+      <div className="profile-deleted">
+        <div className="profile-deleted_card">
+          <div className="profile-deleted_icon" aria-hidden="true">
+            ✓
+          </div>
+          <h2>Compte supprimé</h2>
+          <p>
+            Votre compte Parkeo a été supprimé dans cette simulation. Nous
+            sommes désolés de vous voir partir.
+          </p>
+          <Link href="/">Retour à l&apos;accueil</Link>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="profile-page">
       <div className="profile-page_heading">
@@ -335,6 +359,73 @@ export default function ProfilePage() {
           </form>
         </div>
       </section>
+
+      <section className="profile-card profile-danger-zone">
+        <div className="profile-card_section">
+          <h3>Zone dangereuse</h3>
+
+          <p>
+            La suppression de votre compte est définitive. Vos informations
+            personnelles et vos réservations seront concernées.
+          </p>
+
+          <button
+            type="button"
+            className="profile-danger-zone_button"
+            onClick={() => setShowDeleteConfirmation(true)}
+            disabled={isAccountDeleted}
+          >
+            Supprimer mon compte
+          </button>
+        </div>
+      </section>
+
+      {showDeleteConfirmation && (
+        <div
+          className="profile-delete-modal_overlay"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setShowDeleteConfirmation(false);
+            }
+          }}
+        >
+          <section
+            className="profile-delete-modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="profile-delete-modal_title"
+            aria-describedby="profile-delete-modal_description"
+          >
+            <h3 id="profile-delete-modal_title">
+              Supprimer définitivement votre compte ?
+            </h3>
+
+            <p id="profile-delete-modal_description">
+              Cette action est irréversible. Votre compte et vos données
+              associées seront concernés par cette suppression.
+            </p>
+
+            <div className="profile-delete-modal_actions">
+              <button
+                type="button"
+                className="profile-delete-modal_cancel"
+                onClick={() => setShowDeleteConfirmation(false)}
+              >
+                Annuler
+              </button>
+
+              <button
+                type="button"
+                className="profile-delete-modal_confirm"
+                onClick={handleDeleteAccount}
+              >
+                Oui, supprimer mon compte
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

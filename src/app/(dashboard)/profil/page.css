@@ -269,3 +269,121 @@
 .profile-form_field input[aria-invalid="true"]:focus {
   outline-color: #fecaca;
 }
+/* Zone dangereuse */
+.profile-danger-zone {
+  border: 1px solid #fecaca;
+  background: #fff;
+}
+
+.profile-danger-zone h3 {
+  margin: 0 0 0.75rem;
+  color: #991b1b;
+}
+
+.profile-danger-zone p {
+  max-width: 650px;
+  margin: 0 0 1.5rem;
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.profile-danger-zone_button {
+  padding: 0.75rem 1.1rem;
+  border: 1px solid #dc2626;
+  border-radius: 0.5rem;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-danger-zone_button:hover {
+  background: #b91c1c;
+}
+
+.profile-danger-zone_button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Fenêtre de confirmation */
+.profile-delete-modal_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(15 23 42 / 60%);
+}
+
+.profile-delete-modal {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 20px 50px rgb(15 23 42 / 20%);
+}
+
+.profile-delete-modal h3 {
+  margin: 0 0 1rem;
+  color: #0f172a;
+  font-size: 1.25rem;
+}
+
+.profile-delete-modal p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.profile-delete-modal_actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.profile-delete-modal_actions button {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-delete-modal_cancel {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+}
+
+.profile-delete-modal_confirm {
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: #fff;
+}
+
+.profile-delete-modal_confirm:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 480px) {
+  .profile-delete-modal {
+    padding: 1.5rem;
+  }
+
+  .profile-delete-modal_actions {
+    flex-direction: column-reverse;
+  }
+
+  .profile-delete-modal_actions button {
+    width: 100%;
+  }
+}
