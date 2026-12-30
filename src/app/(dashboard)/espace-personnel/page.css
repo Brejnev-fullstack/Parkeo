@@ -1,0 +1,251 @@
+
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dashboard-welcome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 230px;
+  padding: 2.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(120deg, #1d4ed8, #2563eb);
+  color: #ffffff;
+}
+
+.dashboard-welcome > div:first-child {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.dashboard-welcome_label {
+  margin: 0 0 0.75rem;
+  color: #bfdbfe;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.dashboard-welcome h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.3;
+}
+
+.dashboard-welcome > div:first-child > p:not(.dashboard-welcome_label) {
+  margin: 0.75rem 0 1.5rem;
+  color: #dbeafe;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.dashboard-welcome_button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.625rem;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.dashboard-welcome_button:hover {
+  background: #eff6ff;
+}
+
+.dashboard-welcome_decoration {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 2rem;
+  color: #bfdbfe;
+  font-size: 3rem;
+  opacity: 0.7;
+  transform: rotate(-15deg);
+}
+
+.dashboard-section_heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-section_heading h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.dashboard-section_heading p {
+  margin: 0.4rem 0 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.dashboard-stats_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.dashboard-stat_card {
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
+  background: #ffffff;
+}
+
+.dashboard-stat_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.dashboard-stat_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 0.625rem;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 1.1rem;
+}
+
+.dashboard-stat_card > strong {
+  display: block;
+  margin-top: 1rem;
+  color: #0f172a;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.dashboard-stat_card > p {
+  margin: 0.35rem 0 0;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.dashboard-section_link {
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dashboard-section_link:hover {
+  text-decoration: underline;
+}
+
+.dashboard-reservations_list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dashboard-reservation_card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
+  background: #ffffff;
+}
+
+.dashboard-reservation_date {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 140px;
+}
+
+.dashboard-reservation_date span {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.dashboard-reservation_date strong {
+  color: #0f172a;
+  font-size: 0.9rem;
+}
+
+.dashboard-reservation_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-reservation_info h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.dashboard-reservation_info p {
+  margin: 0.35rem 0 0;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.dashboard-reservation_status {
+  padding: 0.4rem 0.7rem;
+  border-radius: 2rem;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .dashboard-stats_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-welcome_decoration {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-welcome {
+    min-height: auto;
+    padding: 1.5rem;
+  }
+
+  .dashboard-stats_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-reservation_card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .dashboard-reservation_date {
+    min-width: 100%;
+  }
+
+  .dashboard-reservation_status {
+    margin-left: auto;
+  }
+}
