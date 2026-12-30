@@ -322,3 +322,206 @@
     text-align: left;
   }
 }
+
+/* Bouton pour donner un avis */
+.reservation-card_review {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.5rem;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reservation-card_review:hover {
+  background: #dbeafe;
+}
+
+.reservation-card_reviewed {
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Message de confirmation */
+.reservation-review_success {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #bbf7d0;
+  border-radius: 0.625rem;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 0.875rem;
+}
+
+/* Modal d'avis */
+.reservation-review_modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 20px 50px rgb(15 23 42 / 20%);
+}
+
+.reservation-review_modal h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.25rem;
+}
+
+.reservation-review_activity {
+  margin: 0.5rem 0 1.5rem;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.reservation-review_rating {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.reservation-review_rating legend {
+  margin-bottom: 0.75rem;
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.reservation-review_stars {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.reservation-review_star {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.reservation-review_star-active {
+  color: #f59e0b;
+}
+
+.reservation-review_star:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.reservation-review_field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.reservation-review_field label {
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.reservation-review_field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.875rem;
+  resize: vertical;
+}
+
+.reservation-review_field textarea:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: #2563eb;
+}
+
+.reservation-review_field textarea[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.reservation-review_error {
+  margin: 0.25rem 0 0;
+  color: #dc2626;
+  font-size: 0.8rem;
+}
+
+.reservation-review_actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.reservation-review_actions button {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reservation-review_submit {
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.reservation-review_submit:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 480px) {
+  .reservation-review_modal {
+    padding: 1.25rem;
+  }
+
+  .reservation-review_actions {
+    flex-direction: column-reverse;
+  }
+
+  .reservation-review_actions button {
+    width: 100%;
+  }
+}
+
+/* Bouton pour quitter la liste d'attente */
+.reservation-card_leave-waitlist {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #fed7aa;
+  border-radius: 0.5rem;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reservation-card_leave-waitlist:hover {
+  background: #ffedd5;
+}
+
+/* Information sur la limite d'annulation */
+.reservation-card_cancellation-notice {
+  max-width: 260px;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #fed7aa;
+  border-radius: 0.5rem;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
